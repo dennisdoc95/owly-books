@@ -116,17 +116,13 @@ body{
     display: flex;
     justify-content: center;
     align-items: center;
-
     width: 52px;
     height: 40px;
-
     border: none;
     border-radius: 50px;
     background-color: transparent;
-
     font-size: 1.3rem;
     cursor: pointer;
-
     transition: background-color 0.3s ease,
                 transform 0.2s ease;
 }
@@ -205,6 +201,12 @@ body{
     border: none;
     background-color: transparent;
     color:var(--text-color);
+}
+
+.search__input::placeholder {
+    color: var(--text-secondary);
+    opacity: 1;
+    transition: color 0.3s ease;
 }
 
 .search__button{
