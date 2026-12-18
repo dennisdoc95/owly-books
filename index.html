@@ -4,10 +4,158 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Discover books by category with Owly Books, powered by Open Library." />
     <title>Owly Books</title>
   </head>
   <body>
-    <div id="app"></div>
+    
+<!-- Header -->
+    <header class="header">
+      <div class="header__container">
+        <!-- Logo and brand -->
+         <a href="./" class="brand">
+          <span class="brand__icon" aria-hidden="true">🦉</span>
+          <span class="brand__name">Owly Books</span>
+         </a>
+        <!-- Header actions -->
+         <div class="header__actions">
+          <button type="button" class="header__help-button" id="help-button">
+            How it works
+          </button>  
+
+          <!-- Theme switcher -->
+           <div class="theme-switcher" role="group" aria-label="Choose theme">
+
+            <button type="button" class="theme-switcher__button" id="light-theme" aria-label="Light theme" aria-pressed="true">
+              ☀️
+            </button>
+
+            <button type="button" class="theme-switcher__button" id="dark-theme" aria-label="Dark theme" aria-pressed="false">
+              🌙
+            </button>
+           </div>
+        </div>
+      </div>
+    </header>
+
+<!-- Main content -->
+<main class="main">
+    <section class="hero">
+
+      <div class="hero__image" aria-hidden="true">
+      🦉
+      </div>
+      
+      <h1>What would you like to read?</h1>
+      
+      <p>Choose a category and discover your next story.</p>
+
+    </section>
+
+    <form class="search" id="search-form" role="search">
+      <label class="visually-hidden" for="search">Book category</label>
+        <input
+          id="search"
+          class="search__input"
+          type="search"
+          name="category"
+          placeholder="Enter a category, e.g. fantasy"
+          required
+        />
+        <button type="submit" class="search__button">Search</button>
+    </form>
+
+    <!-- Suggested categories-->
+    <section class="categories">
+      <h2>Or explore a category</h2>
+
+      <div class="categories__container">
+        <button type="button" class="categories__button categories__button--fantasy" data-category="fantasy">
+          <span aria-hidden="true">🪄</span>
+          Fantasy
+        </button>
+
+        <button type="button" class="categories__button categories__button--history" data-category="history">
+          <span aria-hidden="true">🏰</span>
+          History
+        </button>
+
+        <button type="button" class="categories__button categories__button--adventure" data-category="adventure">
+          <span aria-hidden="true">🧭</span>
+          Adventure
+        </button>
+        
+        <button type="button" class="categories__button categories__button--animals" data-category="animals">
+          <span aria-hidden="true">🐾</span>
+          Animals
+        </button>
+
+        <button type="button" class="categories__button categories__button--space" data-category="space">
+          <span aria-hidden="true">🚀</span>
+          Space
+        </button>
+
+      </div>
+    
+    </section>
+
+    <section class="results" id="results">
+      <p id="search-status" role="status"></p>
+      
+      <h2 class="results__title" id="results-title" hidden>Search results</h2>
+      
+      <div class="results__container" id="books-container"></div>
+
+    </section>
+</main>
+
+<!-- Footer -->
+
+    <footer class="footer">
+      <p>Books from <a href="https://openlibrary.org/" target="_blank" rel="noopener noreferrer">Open Library </a></p>
+      
+      <a href="https://github.com/dennisdoc95/owly-books" class="footer__github-link" target="_blank" rel="noopener noreferrer">
+        Dennis Prada
+      </a>
+
+    </footer>
+
+<!-- How it works dialog -->
+
+    <dialog class="modal" id="help-dialog" aria-labelledby="help-title">
+      <h2 id="help-title">How it works</h2>
+      
+      <ol>
+        <li>Enter a book category in the search bar.</li>
+        <li>Or choose one of the suggested categories.</li>
+        <li>Explore the books and their authors.</li>
+        <li>Select a book to discover its description.</li>
+      </ol>
+
+      <p>Book information is provided by Open Library.</p>
+      
+      <form method="dialog">
+        <button type="submit" class="modal__close-button">Close</button>
+      </form>
+
+    </dialog>
+
+<!-- Book description dialog -->
+
+    <dialog class="modal" id="book-dialog" aria-labelledby="book-title">
+      <h2 id="book-title"></h2>
+      <p id="book-authors"></p>
+      <p id="book-description"></p>
+      
+      <form method="dialog">
+        <button type="submit" class="modal__close-button">
+          Close
+        </button>
+      </form>
+    
+    </dialog>
+
+    
     <script type="module" src="/src/js/main.js"></script>
   </body>
 </html>
