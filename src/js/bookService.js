@@ -1,15 +1,35 @@
 import axios from "axios";
 
 const BASE_URL = "https://openlibrary.org";
+// Store search results in memory
+const booksCache = new Map();
+
+// Clear cached results
+export function clearBooksCache() {
+    booksCache.clear();
+}
 
 //Fetch books by category from Open Library with pagination
 export async function getBooksByCategory(category, limit=12, offset=0) {
+    const cacheKey = JSON.stringify([category, limit, offset]);
+
+    // Return cached results if available
+    if (booksCache.has(cacheKey)) {
+        return booksCache.get(cacheKey);
+    }
+    
+    // Fetch books from Open Library
     const response = await axios.get(`${BASE_URL}/subjects/${encodeURIComponent(category)}.json`,{params:{limit,offset}});
 
-    return{
-        books:response.data.works,
+    const result = {
+        books: response.data.works,
         totalBooks: response.data.work_count
     };
+
+    // Save results in the cache
+    booksCache.set(cacheKey, result);
+
+    return result;
 }
 
 //Fetch book details from Open Library

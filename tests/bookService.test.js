@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import axios from "axios";
-import {getBooksByCategory,getBookDetails} from "../src/js/bookService.js";
+import {getBooksByCategory,getBookDetails,clearBooksCache} from "../src/js/bookService.js";
 
 // Mock Axios
 vi.mock("axios", () => ({
@@ -12,6 +12,7 @@ vi.mock("axios", () => ({
 // Reset the mock before each test
 beforeEach(() => {
     axios.get.mockReset();
+    clearBooksCache();
 });
 
 // Test book search
@@ -85,6 +86,39 @@ describe("getBooksByCategory", () => {
                 offset: 12
             }
         });
+    });
+
+    it("reuses the same page but requests the next one", async () => {
+        axios.get.mockResolvedValueOnce({
+            data: {
+                works: [{ title: "Alice" }],
+                work_count: 20
+            }
+        });
+
+        axios.get.mockResolvedValueOnce({
+            data: {
+                works: [{ title: "Oz" }],
+                work_count: 20
+            }
+        });
+
+        // First request
+        await getBooksByCategory("fantasy");
+
+        // Same request from cache
+        const again = await getBooksByCategory("fantasy");
+
+        expect(again.books[0].title).toBe("Alice");
+
+        expect(axios.get).toHaveBeenCalledTimes(1);
+
+        // Request the next page
+        const next = await getBooksByCategory("fantasy", 12, 12);
+
+        expect(next.books[0].title).toBe("Oz");
+
+        expect(axios.get).toHaveBeenCalledTimes(2);
     });
 
 });
