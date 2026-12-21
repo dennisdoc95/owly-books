@@ -16,32 +16,50 @@ beforeEach(() => {
 
 // Test book search
 describe("getBooksByCategory", () => {
-    it("requests the category and returns its works", async () => {
-        const books = [{
-            title: "Alice",
-            key: "/works/OL138052W"
-        }];
-
-        axios.get.mockResolvedValueOnce({
-            data: {
-                works: books
+    it("returns books and the total number of works", async () => {
+        const books = [
+            {
+                title: "Alice",
+                key: "/works/OL138052W"
             }
-        });
+        ];
 
-        const result = await getBooksByCategory("fantasy");
-
-        expect(axios.get).toHaveBeenCalledWith("https://openlibrary.org/subjects/fantasy.json");
-
-        expect(result).toEqual(books);
+    axios.get.mockResolvedValueOnce({
+        data: {
+            works: books,
+            work_count: 100
+        }
     });
 
-    it('returns and empty list when no books match', async() =>{
+    const result = await getBooksByCategory("fantasy");
+
+    expect(axios.get).toHaveBeenCalledWith("https://openlibrary.org/subjects/fantasy.json",
+        {
+            params: {
+                limit: 12,
+                offset: 0
+            }
+        }
+    );
+
+    expect(result).toEqual({
+        books: books,
+        totalBooks: 100
+    });
+    });
+
+
+    it("returns an empty list when no books match", async () => {
         axios.get.mockResolvedValueOnce({
             data: {
-                works: []
+                works: [],
+                work_count: 0
             }
         });
-        expect(await getBooksByCategory("unknown")).toEqual([]);
+        expect(await getBooksByCategory("unknown")).toEqual({
+            books: [],
+            totalBooks: 0
+        });
     });
 
     it('passes search errors to the controller', async () => {
@@ -49,6 +67,24 @@ describe("getBooksByCategory", () => {
         axios.get.mockRejectedValueOnce(new Error("Network error"));
 
         await expect(getBooksByCategory("fantasy")).rejects.toThrow("Network error");
+    });
+
+    it("requests the next page of books", async () => {
+        axios.get.mockResolvedValueOnce({
+            data: {
+                works: [],
+                work_count: 100
+            }
+        });
+        
+        await getBooksByCategory("fantasy", 12, 12);
+        
+        expect(axios.get).toHaveBeenCalledWith("https://openlibrary.org/subjects/fantasy.json",{
+            params: {
+                limit: 12,
+                offset: 12
+            }
+        });
     });
 
 });

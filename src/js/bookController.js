@@ -1,14 +1,30 @@
-import {initBookSearch,renderBooks,showStatus,openBookDialog,updateBookDescription} from "./bookView.js";
+import {initBookSearch,renderBooks,showStatus,openBookDialog,updateBookDescription,initLoadMore,updateLoadMoreButton,updateSearchStatus} from "./bookView.js";
 import {normalizeCategory,getBookDescription} from "./utils.js";
 import {getBooksByCategory,getBookDetails} from "./bookService.js";
 
 export function initBookController() {
 
+    const BOOKS_PER_PAGE = 12;
+
+    let currentCategory = "";
+    let currentOffset = 0;
+    let totalBooks = 0;
+    let latestSearchRequest = 0;
+    let isLoadingMore = false;
+
     let latestBookRequest = 0;
 
-//Handle book search
+//Handle a new book search
     async function handleSearch(category) {
+        const requestId = ++latestSearchRequest;
         const normalizedCategory=normalizeCategory(category);
+        
+        currentCategory = "";
+        currentOffset = 0;
+        totalBooks = 0;
+        isLoadingMore = false;
+
+        updateLoadMoreButton(false);
 
         if(!normalizedCategory){
             showStatus("Please enter a valid category.");
@@ -16,12 +32,71 @@ export function initBookController() {
         }
         try{
             showStatus("Loading books...");
-            const books=await getBooksByCategory(normalizedCategory);
-            renderBooks(books,handleBookSelect);
+            const result = await getBooksByCategory(normalizedCategory,BOOKS_PER_PAGE,0);
+
+            if (requestId !== latestSearchRequest) return;
+            currentCategory = normalizedCategory;
+            currentOffset = result.books.length;
+            totalBooks = result.totalBooks;
+
+            renderBooks(result.books, handleBookSelect);
+
+            updateLoadMoreButton(currentOffset > 0 && currentOffset < totalBooks);
         }
         catch (error){
+            if (requestId !== latestSearchRequest) return;
             console.error("Error fetching books:", error);
             showStatus("Unable to load books. Please try again.");
+        }
+    }
+
+// Load additional books
+    async function handleLoadMore() {
+        if (isLoadingMore || !currentCategory || currentOffset >= totalBooks) {
+            return;
+        }
+
+        const requestId = latestSearchRequest;
+
+        isLoadingMore = true;
+
+        updateLoadMoreButton(true, true);
+        updateSearchStatus("Loading more books...");
+
+        try {
+
+            const result = await getBooksByCategory(currentCategory,BOOKS_PER_PAGE,currentOffset);
+
+            if (requestId !== latestSearchRequest) return;
+
+            if (result.books.length === 0) {
+                totalBooks = currentOffset;
+                updateSearchStatus("No more books available.");
+                return;
+            }
+
+            renderBooks(result.books, handleBookSelect, true);
+
+            currentOffset += result.books.length;
+            totalBooks = result.totalBooks;
+
+        }
+        catch (error) {
+            if (requestId !== latestSearchRequest) return;
+
+            console.error("Error loading more books:", error);
+
+            updateSearchStatus( "Unable to load more books. Please try again.");
+
+        }
+        finally {
+            if (requestId === latestSearchRequest) {
+                isLoadingMore = false;
+
+                updateLoadMoreButton(
+                    currentOffset < totalBooks
+                );
+            }
         }
     }
 
@@ -50,5 +125,7 @@ export function initBookController() {
     }
     }
     
+    //Initialize event listeners
     initBookSearch(handleSearch);
+    initLoadMore(handleLoadMore);
 }

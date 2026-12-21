@@ -476,3 +476,29 @@ body{
 .modal__close-button:active {
     transform: scale(0.95);
 }
+
+/* Load more books */
+
+.results__load-more {
+    margin-top: 35px;
+    padding: 14px 35px;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.results__load-more:hover:not(:disabled) {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.results__load-more:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}

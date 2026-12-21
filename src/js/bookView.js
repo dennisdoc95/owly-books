@@ -21,16 +21,18 @@ export function initBookSearch(onSearch) {
 }
 
 // Render books in the results section
-export function renderBooks(books,onBookSelect) {
+export function renderBooks(books,onBookSelect,append=false) {
     const booksContainer = document.getElementById("books-container");
     const resultsTitle = document.getElementById("results-title");
     const searchStatus = document.getElementById("search-status");
 
-    // Clear previous results
+   // Clear results only for a new search
+    if (!append) {
     booksContainer.replaceChildren();
+    }
 
     // Handle empty results
-    if (books.length === 0) {
+    if (books.length === 0 && !append) {
         resultsTitle.hidden = true;
         searchStatus.textContent = "No books found for this category.";
         return;
@@ -109,4 +111,33 @@ export function updateBookDescription(description) {
     const bookDescription = document.getElementById("book-description");
 
     bookDescription.textContent = description;
+}
+
+// Handle load more button
+export function initLoadMore(onLoadMore) {
+
+    const loadMoreButton = document.getElementById("load-more");
+
+    loadMoreButton.addEventListener("click", onLoadMore);
+}
+
+// Update load more button
+export function updateLoadMoreButton(visible, loading = false) {
+
+    const loadMoreButton = document.getElementById("load-more");
+
+    loadMoreButton.hidden = !visible;
+    loadMoreButton.disabled = loading;
+
+    if (loading) {
+        loadMoreButton.textContent = "Loading...";
+    }
+    else {
+    loadMoreButton.textContent = "Load more books";
+    }
+};
+
+// Update status without clearing existing books
+export function updateSearchStatus(message) {
+    document.getElementById("search-status").textContent = message;
 }
