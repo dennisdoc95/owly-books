@@ -328,3 +328,77 @@ body{
 .footer a:hover {
     text-decoration: underline;
 }
+
+/* Search results */
+
+.results {
+    width: 100%;
+    max-width: 1200px;
+}
+
+.results__title {
+    font-size: 2rem;
+    margin: 40px 0 25px;
+    color: var(--text-color);
+}
+
+#search-status {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+#search-status:empty {
+    margin: 0;
+}
+
+.results__container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 20px;
+}
+
+/* Book cards */
+
+.book-card {
+    background-color: var(--surface-color);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: left;
+    overflow-wrap: anywhere;
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.book-card__title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 0 0 12px;
+}
+
+.book-card__authors {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.book-card__button {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.book-card__button:hover {
+    text-decoration: underline;
+}
