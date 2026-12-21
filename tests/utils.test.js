@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {normalizeCategory} from "../src/js/utils.js";
+import {normalizeCategory,getBookDescription} from "../src/js/utils.js";
 
 describe('normalizeCategory', () => {
   it('should return the category with lower case', () => {
@@ -26,4 +26,18 @@ describe('normalizeCategory', () => {
     expect(normalizeCategory("   ")).toBe("");
   });
 
+});
+
+describe('getBookDescription',() =>{
+  it('returns a text description',() =>{
+    expect(getBookDescription("A story")).toBe("A story");
+  });
+
+  it("extracts the value from an object", () => {
+    expect(getBookDescription({ value: "A story" })).toBe("A story");
+  });
+
+  it.each([undefined,null,"   ",{ value: "" }])("handles %j", (input) => {
+    expect(getBookDescription(input)).toBe("No description available for this book.");
+  });
 });
