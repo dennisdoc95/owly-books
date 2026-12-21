@@ -26,6 +26,9 @@ export function renderBooks(books,onBookSelect,append=false) {
     const resultsTitle = document.getElementById("results-title");
     const searchStatus = document.getElementById("search-status");
 
+    // Remove loading spinner
+    searchStatus.classList.remove("is-loading");
+
    // Clear results only for a new search
     if (!append) {
     booksContainer.replaceChildren();
@@ -77,7 +80,7 @@ export function renderBooks(books,onBookSelect,append=false) {
 }
 
 //Display loading and error messages
-export function showStatus(message) {
+export function showStatus(message,loading=false) {
 
     const searchStatus = document.getElementById("search-status");
     const booksContainer = document.getElementById("books-container");
@@ -85,7 +88,9 @@ export function showStatus(message) {
 
     booksContainer.replaceChildren();
     resultsTitle.hidden = true;
+
     searchStatus.textContent = message;
+    searchStatus.classList.toggle("is-loading", loading);
 }
 
 //Open the book details dialog
@@ -101,6 +106,7 @@ export function openBookDialog(book) {
     bookAuthors.textContent = book.authors?.map(author => author.name).join(", ") || "Unknown author";
 
     bookDescription.textContent = "Loading description...";
+    bookDescription.classList.add("is-loading");
 
     bookDialog.showModal();
 }
@@ -109,7 +115,8 @@ export function openBookDialog(book) {
 export function updateBookDescription(description) {
 
     const bookDescription = document.getElementById("book-description");
-
+    
+    bookDescription.classList.remove("is-loading");
     bookDescription.textContent = description;
 }
 
@@ -138,6 +145,10 @@ export function updateLoadMoreButton(visible, loading = false) {
 };
 
 // Update status without clearing existing books
-export function updateSearchStatus(message) {
-    document.getElementById("search-status").textContent = message;
+export function updateSearchStatus(message,loading=false) {
+    const searchStatus = document.getElementById("search-status");
+    
+    searchStatus.textContent = message;
+    searchStatus.classList.toggle("is-loading", loading);
+    
 }

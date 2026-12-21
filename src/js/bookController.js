@@ -31,7 +31,7 @@ export function initBookController() {
             return;
         }
         try{
-            showStatus("Loading books...");
+            showStatus("Loading books...",true);
             const result = await getBooksByCategory(normalizedCategory,BOOKS_PER_PAGE,0);
 
             if (requestId !== latestSearchRequest) return;
@@ -61,7 +61,7 @@ export function initBookController() {
         isLoadingMore = true;
 
         updateLoadMoreButton(true, true);
-        updateSearchStatus("Loading more books...");
+        updateSearchStatus("Loading more books...",true);
 
         try {
 
