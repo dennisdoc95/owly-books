@@ -6,8 +6,6 @@
 
 **Cosa ti piacerebbe leggere? Scegli una categoria e scopri la tua prossima storia.**
 
-Progetto realizzato per il modulo _JavaScript Advanced_ del Master, immaginando di far parte del team di **Owly**, una piattaforma educativa che affianca bambini e insegnanti nella scuola primaria.
-
 Ho sviluppato questa applicazione per il progetto finale del modulo **JavaScript Advanced** del Master in AI e Agenti AI per il Business di start2impact. Il cliente del progetto, Owly, è un'azienda immaginaria che affianca bambini e insegnanti nella scuola primaria.
 
 ### [🔗 Prova l'app online → owly-books-prada.netlify.app](https://owly-books-prada.netlify.app/)
@@ -41,16 +39,18 @@ I risultati vengono caricati **12 alla volta**. Con il pulsante **Load more book
 
 ## 🛠️ Tecnologie utilizzate
 
-| Ambito | Strumento |
-| --- | --- |
-| Interfaccia | HTML5 e CSS3 |
-| Linguaggio | JavaScript ES6+ con moduli ES nativi |
-| Server di sviluppo e build | [Vite](https://vite.dev/) |
-| Richieste HTTP | [Axios](https://axios-http.com/) |
-| Test automatici | [Vitest](https://vitest.dev/) |
-| Gestione delle dipendenze | [npm](https://www.npmjs.com/) |
-| Versionamento | Git e [GitHub](https://github.com/dennisdoc95/owly-books) |
-| Hosting | [Netlify](https://www.netlify.com/) |
+| Ambito                     | Strumento                                                 |
+| -------------------------- | --------------------------------------------------------- |
+| Interfaccia                | HTML5 e CSS3                                              |
+| Linguaggio                 | JavaScript ES6+ con moduli ES nativi                      |
+| Server di sviluppo e build | [Vite](https://vite.dev/)                                 |
+| Richieste HTTP             | [Axios](https://axios-http.com/)                          |
+| Test automatici            | [Vitest](https://vitest.dev/)                             |
+| Gestione delle dipendenze  | [npm](https://www.npmjs.com/)                             |
+| Versionamento              | Git e [GitHub](https://github.com/dennisdoc95/owly-books) |
+| Hosting                    | [Netlify](https://www.netlify.com/)                       |
+| Formattazione del codice   | [Prettier](https://prettier.io/)                          |
+| Analisi statica del codice | [ESLint](https://eslint.org/)                             |
 
 ## 🧩 Architettura e design pattern
 
@@ -89,21 +89,25 @@ sequenceDiagram
 
 ## 📂 Struttura del progetto
 
-| Percorso | Contenuto |
-| --- | --- |
-| [index.html](./index.html) | Pagina principale, ricerca e finestre di dialogo |
-| [public/](./public/) | Favicon |
-| [src/css/style.css](./src/css/style.css) | Stili, temi e layout responsive |
-| [src/img/](./src/img/) | Logo e illustrazione del gufetto |
-| [src/js/main.js](./src/js/main.js) | Avvio dell'applicazione |
-| [src/js/bookController.js](./src/js/bookController.js) | Ricerca, paginazione e selezione dei libri |
-| [src/js/bookService.js](./src/js/bookService.js) | Richieste API e cache |
-| [src/js/bookView.js](./src/js/bookView.js) | Eventi e aggiornamento dell'interfaccia |
-| [src/js/utils.js](./src/js/utils.js) | Normalizzazione delle categorie e gestione delle descrizioni |
-| [src/js/theme.js](./src/js/theme.js) | Selezione e salvataggio del tema |
-| [src/js/help.js](./src/js/help.js) | Guida _How it works_ |
-| [tests/](./tests/) | Test automatici con Vitest |
-| [package.json](./package.json) | Script e dipendenze |
+| Percorso                                               | Contenuto                                                                                |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| [index.html](./index.html)                             | Pagina principale, ricerca e finestre di dialogo                                         |
+| [public/](./public/)                                   | Favicon                                                                                  |
+| [src/css/style.css](./src/css/style.css)               | Stili, temi e layout responsive                                                          |
+| [src/img/](./src/img/)                                 | Logo e illustrazione del gufetto                                                         |
+| [src/js/main.js](./src/js/main.js)                     | Avvio dell'applicazione                                                                  |
+| [src/js/bookController.js](./src/js/bookController.js) | Ricerca, paginazione e selezione dei libri                                               |
+| [src/js/bookService.js](./src/js/bookService.js)       | Richieste API e cache                                                                    |
+| [src/js/bookView.js](./src/js/bookView.js)             | Eventi e aggiornamento dell'interfaccia                                                  |
+| [src/js/utils.js](./src/js/utils.js)                   | Normalizzazione delle categorie, formattazione degli autori e gestione delle descrizioni |
+| [src/js/theme.js](./src/js/theme.js)                   | Selezione e salvataggio del tema                                                         |
+| [src/js/help.js](./src/js/help.js)                     | Guida _How it works_                                                                     |
+| [tests/](./tests/)                                     | Test automatici con Vitest                                                               |
+| [package.json](./package.json)                         | Script e dipendenze                                                                      |
+| [src/js/config.js](./src/js/config.js)                 | Costanti di configurazione condivise                                                     |
+| [eslint.config.js](./eslint.config.js)                 | Configurazione delle regole di ESLint                                                    |
+| [.prettierrc](./.prettierrc)                           | Regole di formattazione del codice                                                       |
+| [.prettierignore](./.prettierignore)                   | File e cartelle esclusi dalla formattazione                                              |
 
 ## 🚀 Avvio in locale
 
@@ -132,16 +136,39 @@ npm run preview  # Avvia l'anteprima locale della build
 
 ## 🧪 Test
 
-I test di [utils.test.js](./tests/utils.test.js) verificano la normalizzazione delle categorie e l'estrazione delle descrizioni, inclusi i casi in cui i dati sono vuoti o mancanti.
+Il progetto utilizza **Vitest** per verificare il corretto funzionamento delle principali logiche applicative, con particolare attenzione alla gestione dei dati, alle richieste asincrone e alla paginazione.
 
-In [bookService.test.js](./tests/bookService.test.js) Vitest simula le risposte di Axios per verificare ricerca, paginazione, cache, recupero dei dettagli ed errori HTTP senza contattare Open Library.
+Le dipendenze esterne vengono simulate tramite mock, permettendo di eseguire i test in modo indipendente dalla disponibilità delle API di Open Library.
+
+| File                                                     |   Test | Funzionalità verificate                                                                            |
+| -------------------------------------------------------- | -----: | -------------------------------------------------------------------------------------------------- |
+| [utils.test.js](./tests/utils.test.js)                   |     15 | Normalizzazione delle categorie, gestione delle descrizioni e formattazione degli autori           |
+| [bookService.test.js](./tests/bookService.test.js)       |      7 | Richieste API, gestione degli errori, paginazione e caching                                        |
+| [bookController.test.js](./tests/bookController.test.js) |      3 | Gestione delle risposte asincrone in ritardo, recupero dagli errori di caricamento e ultima pagina |
+| **Totale**                                               | **25** |                                                                                                    |
 
 ```bash
 npm test -- --run  # Esegue tutti i test una volta
-npm test           # Mantiene Vitest in ascolto delle modifiche in locale
+npm test           # Avvia i test in modalità watch
 ```
 
-> **Suite attuale — 19 test su 2 file**, di cui 12 per le funzioni di utilità e 7 per il servizio API.
+> **Suite attuale — 25 test automatici distribuiti su 3 file.**
+
+## 🧹 Qualità del codice
+
+Il progetto utilizza **ESLint** e **Prettier** per mantenere il codice uniforme, leggibile e manutenibile.
+
+- **ESLint** analizza il codice JavaScript per individuare potenziali errori, variabili inutilizzate e violazioni delle regole configurate.
+- **Prettier** automatizza la formattazione dei file, garantendo uno stile coerente in tutto il progetto.
+
+### Comandi disponibili
+
+```bash
+npm run lint          # Analizza il codice con ESLint
+npm run lint:fix      # Corregge automaticamente le violazioni risolvibili
+npm run format        # Formatta i file con Prettier
+npm run format:check  # Verifica la formattazione senza modificare i file
+```
 
 ## 🌐 Deploy su Netlify
 
@@ -155,11 +182,11 @@ Il progetto è collegato a GitHub. Ogni push sul branch `main` avvia una nuova b
 
 Owly Books utilizza due endpoint delle [API pubbliche di Open Library](https://openlibrary.org/developers/api). Per avviare il progetto non servono chiavi API.
 
-| Operazione | Esempio di richiesta |
-| --- | --- |
-| Ricerca dei primi 12 libri di _Fantasy_ | [`/subjects/fantasy.json?limit=12&offset=0`](https://openlibrary.org/subjects/fantasy.json?limit=12&offset=0) |
-| Caricamento dei 12 libri successivi | [`/subjects/fantasy.json?limit=12&offset=12`](https://openlibrary.org/subjects/fantasy.json?limit=12&offset=12) |
-| Dettagli di _Alice's Adventures in Wonderland_ | [`/works/OL138052W.json`](https://openlibrary.org/works/OL138052W.json) |
+| Operazione                                     | Esempio di richiesta                                                                                            |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Ricerca dei primi 12 libri di _Fantasy_        | [`/subjects/fantasy.json?limit=12&offset=0`](https://openlibrary.org/subjects/fantasy.json?limit=12&offset=0)   |
+| Caricamento dei 12 libri successivi            | [`/subjects/fantasy.json?limit=12&offset=12`](https://openlibrary.org/subjects/fantasy.json?limit=12&offset=12) |
+| Dettagli di _Alice's Adventures in Wonderland_ | [`/works/OL138052W.json`](https://openlibrary.org/works/OL138052W.json)                                         |
 
 La prima risposta contiene l'elenco delle opere in `works` e il totale in `work_count`. Ogni opera ha una `key` che permette di recuperare la descrizione solo quando il lettore apre la scheda.
 
@@ -168,4 +195,3 @@ La prima risposta contiene l'elenco delle opere in `works` e il totale in `work_
 Progetto sviluppato da **Dennis Prada** per il modulo **JavaScript Advanced** del Master in AI e Agenti AI per il Business di **start2impact**.
 
 [GitHub](https://github.com/dennisdoc95) · [Portfolio](https://dennisprada.com/)
-
