@@ -1,10 +1,9 @@
 import {initBookSearch,renderBooks,clearResults,openBookDialog,updateBookDescription,initLoadMore,updateLoadMoreButton,updateSearchStatus} from "./bookView.js";
 import {normalizeCategory,getBookDescription} from "./utils.js";
 import {getBooksByCategory,getBookDetails} from "./bookService.js";
+import {BOOKS_PER_PAGE} from "./config.js";
 
 export function initBookController() {
-
-    const BOOKS_PER_PAGE = 12;
 
     let currentCategory = "";
     let currentOffset = 0;

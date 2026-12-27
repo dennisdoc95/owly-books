@@ -1,3 +1,5 @@
+import { formatAuthors } from "./utils.js";
+
 export function initBookSearch(onSearch) {
     const searchForm = document.getElementById("search-form");
     const searchInput = document.getElementById("search");
@@ -42,7 +44,7 @@ function createBookCard(book, onBookSelect) {
     const bookAuthors = document.createElement("p");
     bookAuthors.classList.add("book-card__authors");
 
-    bookAuthors.textContent = book.authors?.map(author => author.name).join(", ")|| "Unknown author";
+    bookAuthors.textContent = formatAuthors(book.authors);
 
     bookCard.appendChild(bookTitle);
     bookCard.appendChild(bookAuthors);
@@ -91,7 +93,7 @@ export function openBookDialog(book) {
 
     bookTitle.textContent = book.title;
 
-    bookAuthors.textContent = book.authors?.map(author => author.name).join(", ") || "Unknown author";
+    bookAuthors.textContent = formatAuthors(book.authors);
 
     bookDescription.textContent = "Loading description...";
     bookDescription.classList.add("is-loading");

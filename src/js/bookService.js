@@ -1,6 +1,8 @@
 import axios from "axios";
+import {BOOKS_PER_PAGE} from "./config.js";
 
 const BASE_URL = "https://openlibrary.org";
+
 // Store search results in memory
 const booksCache = new Map();
 
@@ -10,7 +12,7 @@ export function clearBooksCache() {
 }
 
 //Fetch books by category from Open Library with pagination
-export async function getBooksByCategory(category, limit=12, offset=0) {
+export async function getBooksByCategory(category, limit=BOOKS_PER_PAGE, offset=0) {
     const cacheKey = JSON.stringify([category, limit, offset]);
 
     // Return cached results if available

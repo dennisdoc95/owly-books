@@ -18,6 +18,10 @@ export function getBookDescription(description) {
     return "No description available for this book.";
 }
 
+// Format the list of authors
+export function formatAuthors(authors) {
+    return authors?.map(author => author.name).join(", ") || "Unknown author";
+}
 
 
 

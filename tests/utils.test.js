@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {normalizeCategory,getBookDescription} from "../src/js/utils.js";
+import {normalizeCategory,getBookDescription,formatAuthors} from "../src/js/utils.js";
 
 describe('normalizeCategory', () => {
   it('should return the category with lower case', () => {
@@ -40,4 +40,23 @@ describe('getBookDescription',() =>{
   it.each([undefined,null,"   ",{ value: "" }])("handles %j", (input) => {
     expect(getBookDescription(input)).toBe("No description available for this book.");
   });
+});
+
+describe("formatAuthors", () => {
+    it("joins author names with a comma", () => {
+        const authors = [
+            { name: "Terry Pratchett" },
+            { name: "Neil Gaiman" }
+        ];
+
+        expect(formatAuthors(authors)).toBe("Terry Pratchett, Neil Gaiman");
+    });
+
+    it("handles an empty list", () => {
+        expect(formatAuthors([])).toBe("Unknown author");
+    });
+
+    it("handles missing authors", () => {
+        expect(formatAuthors(undefined)).toBe("Unknown author");
+    });
 });
