@@ -1,27 +1,52 @@
-export function initTheme() {
-    const lightButton = document.getElementById("light-theme");
-    const darkButton = document.getElementById("dark-theme");
-    const root = document.documentElement;
-    const savedTheme=localStorage.getItem("theme") || "light";
+// Read and validate the saved theme
+function getSavedTheme() {
+  try {
+    const savedTheme = localStorage.getItem("theme");
 
-    // Apply and save the selected theme
-    function setTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    
-    lightButton.setAttribute("aria-pressed", theme==="light");
-    darkButton.setAttribute("aria-pressed", theme==="dark");
-    
+    if (savedTheme === "light" || savedTheme === "dark") {
+      return savedTheme;
+    }
+
+    return "light";
+  } catch (error) {
+    console.warn("Unable to read the saved theme:", error);
+    return "light";
+  }
+}
+
+// Save the selected theme safely
+function saveTheme(theme) {
+  try {
     localStorage.setItem("theme", theme);
-    }   
-    
-    // Initialize the theme
-    setTheme(savedTheme);
+  } catch (error) {
+    console.warn("Unable to save the selected theme:", error);
+  }
+}
 
-    lightButton.addEventListener("click",()=>{
-        setTheme("light");
-    })
+export function initTheme() {
+  const lightButton = document.getElementById("light-theme");
+  const darkButton = document.getElementById("dark-theme");
+  const root = document.documentElement;
 
-    darkButton.addEventListener("click",()=>{
-        setTheme("dark");
-    })
+  // Apply and save the selected theme
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+
+    lightButton.setAttribute("aria-pressed", theme === "light");
+    darkButton.setAttribute("aria-pressed", theme === "dark");
+  }
+
+  // Initialize the theme
+  applyTheme(getSavedTheme());
+
+  // Handle theme selection
+  lightButton.addEventListener("click", () => {
+    applyTheme("light");
+    saveTheme("light");
+  });
+
+  darkButton.addEventListener("click", () => {
+    applyTheme("dark");
+    saveTheme("dark");
+  });
 }

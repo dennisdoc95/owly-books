@@ -1,10 +1,10 @@
-import '../css/style.css';
+import "../css/style.css";
 
-import {initHelp} from './help.js';
+import { initHelp } from "./help.js";
+import { initTheme } from "./theme.js";
+import { initBookController } from "./bookController.js";
+
+// Initialize the application
 initHelp();
-
-import{initTheme} from './theme.js';
 initTheme();
-
-import {initBookController} from './bookController.js';
 initBookController();
