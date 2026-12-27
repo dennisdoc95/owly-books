@@ -1,4 +1,4 @@
-import {initBookSearch,renderBooks,showStatus,openBookDialog,updateBookDescription,initLoadMore,updateLoadMoreButton,updateSearchStatus} from "./bookView.js";
+import {initBookSearch,renderBooks,clearResults,openBookDialog,updateBookDescription,initLoadMore,updateLoadMoreButton,updateSearchStatus} from "./bookView.js";
 import {normalizeCategory,getBookDescription} from "./utils.js";
 import {getBooksByCategory,getBookDetails} from "./bookService.js";
 
@@ -23,15 +23,16 @@ export function initBookController() {
         currentOffset = 0;
         totalBooks = 0;
         isLoadingMore = false;
-
+        
+        clearResults();
         updateLoadMoreButton(false);
 
         if(!normalizedCategory){
-            showStatus("Please enter a valid category.");
+            updateSearchStatus("Please enter a valid category.");
             return;
         }
         try{
-            showStatus("Loading books...",true);
+            updateSearchStatus("Loading books...", true);
             const result = await getBooksByCategory(normalizedCategory,BOOKS_PER_PAGE,0);
 
             if (requestId !== latestSearchRequest) return;
@@ -46,7 +47,7 @@ export function initBookController() {
         catch (error){
             if (requestId !== latestSearchRequest) return;
             console.error("Error fetching books:", error);
-            showStatus("Unable to load books. Please try again.");
+            updateSearchStatus("Unable to load books. Please try again.");
         }
     }
 

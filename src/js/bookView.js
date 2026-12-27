@@ -20,77 +20,65 @@ export function initBookSearch(onSearch) {
     });
 }
 
+// Create and return a single book card
+function createBookCard(book, onBookSelect) {
+    const bookCard = document.createElement("article");
+    bookCard.classList.add("book-card");
+
+    const bookTitle = document.createElement("h3");
+    bookTitle.classList.add("book-card__title");
+
+    const titleButton = document.createElement("button");
+    titleButton.type = "button";
+    titleButton.classList.add("book-card__button");
+    titleButton.textContent = book.title;
+
+    titleButton.addEventListener("click", () => {
+        onBookSelect(book);
+    });
+
+    bookTitle.appendChild(titleButton);
+
+    const bookAuthors = document.createElement("p");
+    bookAuthors.classList.add("book-card__authors");
+
+    bookAuthors.textContent = book.authors?.map(author => author.name).join(", ")|| "Unknown author";
+
+    bookCard.appendChild(bookTitle);
+    bookCard.appendChild(bookAuthors);
+
+    return bookCard;
+}
+
 // Render books in the results section
-export function renderBooks(books,onBookSelect,append=false) {
+export function renderBooks(books, onBookSelect, append = false) {
     const booksContainer = document.getElementById("books-container");
     const resultsTitle = document.getElementById("results-title");
-    const searchStatus = document.getElementById("search-status");
-
-    // Remove loading spinner
-    searchStatus.classList.remove("is-loading");
-
-   // Clear results only for a new search
-    if (!append) {
-    booksContainer.replaceChildren();
-    }
 
     // Handle empty results
     if (books.length === 0 && !append) {
-        resultsTitle.hidden = true;
-        searchStatus.textContent = "No books found for this category.";
+        updateSearchStatus("No books found for this category.");
         return;
     }
-    
-    // Show results section
+
+    // Show results and clear the loading message
     resultsTitle.hidden = false;
-    searchStatus.textContent = "";
+    updateSearchStatus("");
 
-    // Create a card for each book
+    // Create and display each book card
     books.forEach((book) => {
-        const bookCard= document.createElement("article");
-        bookCard.classList.add("book-card");
-
-        const bookTitle = document.createElement("h3");
-        bookTitle.classList.add("book-card__title");
-
-        const titleButton=document.createElement("button");
-        titleButton.type="button";
-        titleButton.classList.add("book-card__button");
-        titleButton.textContent=book.title;
-
-        titleButton.addEventListener("click", () => {
-            onBookSelect(book);
-        });
-
-        bookTitle.appendChild(titleButton);
-        
-
-        const bookAuthors = document.createElement("p");
-        bookAuthors.classList.add("book-card__authors");
-
-        bookAuthors.textContent = book.authors?.map(author => author.name).join(", ") || "Unknown author";
-
-        // Append elements to the card
-        bookCard.appendChild(bookTitle);
-        bookCard.appendChild(bookAuthors);
-
-        // Append card to the container
+        const bookCard = createBookCard(book, onBookSelect);
         booksContainer.appendChild(bookCard);
-    })
+    });
 }
 
-//Display loading and error messages
-export function showStatus(message,loading=false) {
-
-    const searchStatus = document.getElementById("search-status");
+// Clear the book list and hide the results title
+export function clearResults() {
     const booksContainer = document.getElementById("books-container");
     const resultsTitle = document.getElementById("results-title");
 
     booksContainer.replaceChildren();
     resultsTitle.hidden = true;
-
-    searchStatus.textContent = message;
-    searchStatus.classList.toggle("is-loading", loading);
 }
 
 //Open the book details dialog
@@ -144,7 +132,7 @@ export function updateLoadMoreButton(visible, loading = false) {
     }
 };
 
-// Update status without clearing existing books
+// Update the search message and loading indicator
 export function updateSearchStatus(message,loading=false) {
     const searchStatus = document.getElementById("search-status");
     

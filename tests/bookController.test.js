@@ -4,7 +4,7 @@ import {initBookController} from "../src/js/bookController.js";
 
 import {getBooksByCategory} from "../src/js/bookService.js";
 
-import {initBookSearch,initLoadMore,renderBooks,updateLoadMoreButton,updateSearchStatus} from "../src/js/bookView.js";
+import {clearResults, initBookSearch,initLoadMore,renderBooks,updateLoadMoreButton,updateSearchStatus} from "../src/js/bookView.js";
 
 // Mock the book service
 vi.mock("../src/js/bookService.js", () => ({
@@ -16,7 +16,7 @@ vi.mock("../src/js/bookService.js", () => ({
 vi.mock("../src/js/bookView.js", () => ({
     initBookSearch: vi.fn(),
     renderBooks: vi.fn(),
-    showStatus: vi.fn(),
+    clearResults: vi.fn(),
     openBookDialog: vi.fn(),
     updateBookDescription: vi.fn(),
     initLoadMore: vi.fn(),
@@ -92,6 +92,8 @@ describe("Book Controller", () => {
         expect(updateLoadMoreButton).toHaveBeenLastCalledWith(true);
 
         expect(renderBooks).toHaveBeenCalledTimes(1);
+        
+        expect(clearResults).toHaveBeenCalledTimes(1);
 
         // Second attempt succeeds
         await handleLoadMore();
